@@ -1,0 +1,264 @@
+.disponere-root {
+  --bg: #0a0a0f;
+  --bg-elevated: #14141c;
+  --border: #232330;
+  --text-primary: #d4d4dc;
+  --text-dim: #5a5a68;
+  --text-muted: #8a8a98;
+
+  --c-error: #ff5f56;
+  --c-warn: #ffbd2e;
+  --c-info: #58a6ff;
+  --c-debug: #a371f7;
+  --c-trace: #6e6e7c;
+  --c-success: #3fb950;
+
+  all: initial;
+  display: block;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+.disponere-root * {
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.disponere-toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+  z-index: 10;
+}
+
+.toolbar-file {
+  color: var(--text-primary);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 30ch;
+}
+
+.toolbar-count {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.toolbar-spacer {
+  flex: 1;
+}
+
+.toolbar-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: 6px;
+  padding: 6px 10px;
+  width: 220px;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--c-info);
+  box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.2);
+}
+
+.search-count {
+  color: var(--text-muted);
+  min-width: 8ch;
+  white-space: nowrap;
+}
+
+.toolbar-chips {
+  display: flex;
+  gap: 6px;
+}
+
+.chip {
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--border);
+  background: transparent;
+  transition: opacity 0.15s ease;
+}
+
+.chip-error { color: var(--c-error); background: rgba(255, 95, 86, 0.12); border-color: var(--c-error); box-shadow: 0 0 6px rgba(255, 95, 86, 0.3); }
+.chip-warn  { color: var(--c-warn);  background: rgba(255, 189, 46, 0.12); border-color: var(--c-warn);  box-shadow: 0 0 6px rgba(255, 189, 46, 0.3); }
+.chip-info  { color: var(--c-info);  background: rgba(88, 166, 255, 0.12); border-color: var(--c-info);  box-shadow: 0 0 6px rgba(88, 166, 255, 0.3); }
+.chip-debug { color: var(--c-debug); background: rgba(163, 113, 247, 0.12); border-color: var(--c-debug); box-shadow: 0 0 6px rgba(163, 113, 247, 0.3); }
+.chip-trace { color: var(--c-trace); background: rgba(110, 110, 124, 0.12); border-color: var(--c-trace); box-shadow: 0 0 6px rgba(110, 110, 124, 0.2); }
+.chip-success { color: var(--c-success); background: rgba(63, 185, 80, 0.12); border-color: var(--c-success); box-shadow: 0 0 6px rgba(63, 185, 80, 0.3); }
+
+.chip-off {
+  opacity: 0.35;
+  background: transparent !important;
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+  color: var(--text-muted) !important;
+}
+
+.wrap-toggle {
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.wrap-toggle:hover {
+  color: var(--text-primary);
+  border-color: var(--text-dim);
+}
+
+.disponere-root.wrap-on .wrap-toggle {
+  color: var(--c-info);
+  border-color: var(--c-info);
+  background: rgba(88, 166, 255, 0.1);
+}
+
+.disponere-rows {
+  padding-top: 48px;
+}
+
+.log-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 1px 16px 1px 8px;
+  border-left: 3px solid transparent;
+  white-space: pre;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 22.1px;
+}
+
+.log-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.disponere-root.wrap-on .log-row {
+  white-space: normal;
+}
+
+.disponere-root.wrap-on .msg {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ln {
+  flex: 0 0 auto;
+  width: var(--ln-width, 5ch);
+  text-align: right;
+  color: var(--text-dim);
+  user-select: none;
+}
+
+.ts {
+  flex: 0 0 auto;
+  color: var(--text-dim);
+  cursor: default;
+}
+
+.lvl {
+  flex: 0 0 auto;
+  min-width: 52px;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+
+.msg {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.log-row.lvl-error { border-left-color: var(--c-error); background: rgba(255, 95, 86, 0.06); }
+.log-row.lvl-warn  { border-left-color: var(--c-warn);  background: rgba(255, 189, 46, 0.06); }
+.log-row.lvl-info  { border-left-color: var(--c-info);  background: rgba(88, 166, 255, 0.04); }
+.log-row.lvl-debug { border-left-color: var(--c-debug); background: rgba(163, 113, 247, 0.04); }
+.log-row.lvl-trace { border-left-color: var(--c-trace); }
+.log-row.lvl-success { border-left-color: var(--c-success); background: rgba(63, 185, 80, 0.05); }
+.log-row.lvl-none  { border-left-color: transparent; }
+
+.log-row.lvl-error .lvl { color: var(--c-error); text-shadow: 0 0 8px rgba(255, 95, 86, 0.25); }
+.log-row.lvl-warn .lvl  { color: var(--c-warn); }
+.log-row.lvl-info .lvl  { color: var(--c-info); }
+.log-row.lvl-debug .lvl { color: var(--c-debug); }
+.log-row.lvl-trace .lvl { color: var(--c-trace); }
+.log-row.lvl-success .lvl { color: var(--c-success); }
+
+.log-row.lvl-error .msg { color: #ffb3ae; }
+.log-row.lvl-warn .msg  { color: #ffe0a3; }
+.log-row.lvl-trace .msg { color: var(--text-dim); }
+
+.disponere-root.hide-error .log-row.lvl-error,
+.disponere-root.hide-warn .log-row.lvl-warn,
+.disponere-root.hide-info .log-row.lvl-info,
+.disponere-root.hide-debug .log-row.lvl-debug,
+.disponere-root.hide-trace .log-row.lvl-trace,
+.disponere-root.hide-success .log-row.lvl-success {
+  display: none;
+}
+
+.log-row.search-hidden {
+  display: none;
+}
+
+.msg mark {
+  background: #ffd866;
+  color: #1a1a1a;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+.disponere-root ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.disponere-root ::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+.disponere-root ::-webkit-scrollbar-thumb {
+  background: #2a2a36;
+  border-radius: 5px;
+}
+
+.disponere-root ::-webkit-scrollbar-thumb:hover {
+  background: #3a3a48;
+}
+
+html.disponere-active {
+  background: #0a0a0f;
+  scrollbar-color: #2a2a36 #0a0a0f;
+}

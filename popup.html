@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Disponere</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <span class="logo">&gt;_</span>
+    <span class="title">Disponere</span>
+  </header>
+
+  <section id="panel-loading" class="panel">
+    <p class="muted">Checking status…</p>
+  </section>
+
+  <section id="panel-enabled" class="panel hidden">
+    <div class="status-row">
+      <span class="dot dot-on"></span>
+      <span>File access enabled — <code>.log</code> files opened via <code>file://</code> are auto-styled.</span>
+    </div>
+    <p class="muted small">Remote <code>.log</code> URLs (http/https) are auto-styled automatically — no extra permission needed.</p>
+    <div class="setting-row">
+      <label for="wrap-setting">Default line wrap</label>
+      <input type="checkbox" id="wrap-setting" />
+    </div>
+    <button id="recheck-enabled" class="link-btn">Recheck status</button>
+  </section>
+
+  <section id="panel-disabled" class="panel hidden">
+    <div class="status-row">
+      <span class="dot dot-off"></span>
+      <span>File access is off — Chrome blocks extensions from reading local files by default.</span>
+    </div>
+    <p class="muted small">This only affects local <code>file://</code> files. Remote <code>.log</code> URLs (http/https) are auto-styled either way.</p>
+    <ol class="steps">
+      <li>Click "Open extension settings" below</li>
+      <li>Toggle "Allow access to file URLs" on</li>
+      <li>Reopen this popup, or click "Recheck status"</li>
+    </ol>
+    <button id="open-settings" class="primary-btn">Open extension settings</button>
+    <button id="recheck-disabled" class="link-btn">Recheck status</button>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

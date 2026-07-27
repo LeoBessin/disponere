@@ -1,0 +1,143 @@
+:root {
+  --bg: #0a0a0f;
+  --bg-elevated: #14141c;
+  --border: #232330;
+  --text-primary: #d4d4dc;
+  --text-dim: #5a5a68;
+  --text-muted: #8a8a98;
+  --c-info: #58a6ff;
+  --c-error: #ff5f56;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 300px;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 13px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.logo {
+  color: var(--c-info);
+  font-weight: 700;
+}
+
+.title {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.panel {
+  padding: 16px;
+}
+
+.hidden {
+  display: none;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.small {
+  font-size: 11px;
+  line-height: 1.5;
+  margin: -4px 0 12px;
+}
+
+.status-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 5px;
+}
+
+.dot-on {
+  background: #3fb950;
+  box-shadow: 0 0 6px rgba(63, 185, 80, 0.6);
+}
+
+.dot-off {
+  background: var(--c-error);
+  box-shadow: 0 0 6px rgba(255, 95, 86, 0.6);
+}
+
+code {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+}
+
+.steps {
+  color: var(--text-muted);
+  padding-left: 20px;
+  margin: 0 0 14px;
+  line-height: 1.8;
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 9px 12px;
+  background: rgba(88, 166, 255, 0.12);
+  border: 1px solid var(--c-info);
+  color: var(--c-info);
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.primary-btn:hover {
+  background: rgba(88, 166, 255, 0.2);
+}
+
+.link-btn {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 6px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  text-decoration: underline;
+}
+
+.link-btn:hover {
+  color: var(--text-primary);
+}
