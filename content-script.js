@@ -5,7 +5,11 @@
   if (document.documentElement.dataset.disponereApplied) return;
   if (!['file:', 'http:', 'https:'].includes(location.protocol)) return;
   if (!location.pathname.toLowerCase().endsWith('.log')) return;
-  if (document.contentType !== 'text/plain') return;
+  // Chrome's local-file MIME sniffing varies by OS/distro — Linux's
+  // shared-mime-info database reports "text/x-log" for .log files rather
+  // than "text/plain". Accept any plain-text-ish sniffed type but still
+  // reject "text/html" etc. so authored file:// pages are left untouched.
+  if (document.contentType !== 'text/plain' && !/^text\/x-/.test(document.contentType)) return;
   if (document.doctype !== null) return;
   const body = document.body;
   if (!body || body.children.length !== 1) return;
